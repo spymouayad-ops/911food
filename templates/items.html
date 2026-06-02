@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>911 Food - الأصناف</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+    <h1 class="fire-title" style="font-size: 3rem;">{{ category.upper() }}</h1>
+
+    <div class="image-placeholder" style="width:200px; height:120px; margin: 0 auto 30px auto;">[صورة الصنف الرئيسي]</div>
+
+    {% for food in foods %}
+    <div class="food-card">
+        <div class="image-placeholder">[صورة الوجبة]</div>
+        <h3>{{ food }}</h3>
+        <button class="order-btn" onclick="openOrderModal('{{ food }}')">طلب / Order</button>
+    </div>
+    {% endfor %}
+
+    <div id="modal" class="modal">
+        <h2 style="color: #ff3333; margin-top: 0;">طلب جديد</h2>
+        <form action="/submit_order" method="POST">
+            <input type="hidden" name="food_item" id="food_item_input">
+            <input type="text" name="name" placeholder="الاسم الكامل" required>
+            <input type="text" name="phone" placeholder="رقم الهاتف" required>
+            <input type="number" name="quantity" placeholder="الكمية" min="1" value="1" required>
+            <button type="submit" class="order-btn" style="width: 100%; margin-top: 10px;">تأكيد الطلب</button>
+            <button type="button" onclick="closeModal()" style="background:#444; width:100%; margin-top:5px;" class="order-btn">إلغاء</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        مطورة من قبل DJEBARI MOUAYAD - رقم الهاتف: 0792377056
+    </div>
+    <script src="/static/script.js"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>لوحة تحكم المالك - 911 Food</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .admin-box { max-width: 400px; margin: 100px auto; background: #1a1a1a; padding: 30px; border: 2px solid #ff3333; border-radius: 10px; }
+        table { width: 85%; margin: 30px auto; border-collapse: collapse; background: #1a1a1a; color: white; }
+        th, td { border: 2px solid #ff3333; padding: 12px; text-align: center; }
+        th { background-color: #ff3333; color: white; }
+        tr:nth-child(even) { background-color: #222; }
+    </style>
+</head>
+<body>
+    <div class="app">
+
+    {% if not logged_in %}
+    <div class="admin-box">
+        <h2 style="color: #ff3333;">تسجيل دخول المالك</h2>
+        {% if error %}<p style="color: yellow;">{{ error }}</p>{% endif %}
+        <form method="POST">
+            <input type="text" name="username" placeholder="اسم المستخدم" required style="width:90%; padding:10px; margin:10px 0; background:#333; color:white; border:1px solid #555; text-align:center;">
+            <input type="password" name="password" placeholder="كلمة السر" required style="width:90%; padding:10px; margin:10px 0; background:#333; color:white; border:1px solid #555; text-align:center;">
+            <button type="submit" class="order-btn" style="width:95%;">دخول</button>
+        </form>
+    </div>
+    {% else %}
+    <h1 class="fire-title" style="font-size: 2.5rem;">مرحبا بالمالك</h1>
+    <a href="/admin/logout" style="color: white; background: #444; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">تسجيل الخروج</a>
+    
+    <h3 style="margin-top: 40px; color: #ff3333;">جدول الطلبات المنظم</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>الاسم (Name)</th>
+                <th>الطلب (Food)</th>
+                <th>الكمية (Quantity)</th>
+                <th>رقم الهاتف (Phone)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[2] }}</td>
+                <td>{{ order[3] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">لا توجد طلبات زبائن مسجلة بعد.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <div class="footer">
+        مطورة من قبل DJEBARI MOUAYAD - رقم الهاتف: 0792377056
+    </div>
+    <script src="/static/script.js"></script>
+</div>
+</body>
+</html>
